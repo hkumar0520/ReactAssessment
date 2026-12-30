@@ -1,10 +1,18 @@
 import "./App.css";
+import AppInit from "./routes/AppInit";
+import { AuthProvider } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
+import { WorkspaceProvider } from "./context/WorkspaceContext";
 
 function App() {
   return (
-    <>
-      <h1>React assessment</h1>
-    </>
+    <ThemeProvider>
+      <AuthProvider>
+        <WorkspaceProvider>
+          <AppInit />
+        </WorkspaceProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 
